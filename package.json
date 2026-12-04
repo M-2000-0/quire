@@ -1,0 +1,14 @@
+{
+  "name": "quire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RGA sequence CRDT for collaborative text, convergence proven by a seeded fuzzer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  }
+}
