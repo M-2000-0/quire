@@ -10,5 +10,12 @@
   },
   "scripts": {
     "test": "node --test test/*.test.ts"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/M-2000-0/quire.git"
+  },
+  "files": [
+    "src"
+  ]
 }
