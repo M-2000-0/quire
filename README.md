@@ -1,5 +1,7 @@
 # quire
 
+[![CI](https://github.com/M-2000-0/quire/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/M-2000-0/quire/actions/workflows/ci.yml)
+
 A sequence CRDT for collaborative text, with convergence proven by fuzzing, not by demo.
 
 **The failure it prevents:** two people edit the same document offline, reconnect, and one person's paragraph disappears or the text interleaves into garbage. A server is not the source of truth here; merge is.
@@ -64,4 +66,8 @@ The suite covers:
 - Tombstones are never collected, so a long-lived document grows with every edit.
 - Rendering sorts siblings on each call; fine at document scale, not a layout engine.
 
-Status: working, tests passing.
+Status: passing — 10 tests on CI ([run history](https://github.com/M-2000-0/quire/actions)).
+
+---
+
+Part of a ten-repo systems portfolio — [M-2000-0](https://github.com/M-2000-0). MIT licensed.
