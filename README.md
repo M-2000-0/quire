@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/M-2000-0/quire/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/M-2000-0/quire/actions/workflows/ci.yml)
 
+TypeScript · ~210 lines of source · no dependencies, Node's built-in test runner
+
 A sequence CRDT for collaborative text, with convergence proven by fuzzing, not by demo.
 
 **The failure it prevents:** two people edit the same document offline, reconnect, and one person's paragraph disappears or the text interleaves into garbage. A server is not the source of truth here; merge is.
