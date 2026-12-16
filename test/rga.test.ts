@@ -154,6 +154,44 @@ test("merge is commutative, associative and idempotent", () => {
   assert.equal(twice.text(), once.text());
 });
 
+test("renders a deeply chained document without exhausting the call stack", () => {
+  // A sequential append chain is one node deep per character, so rendering must
+  // not recurse per character or a ~6k-character document blows the stack.
+  const n = 50_000;
+  const d = new Doc("a");
+  d.insert(0, "x".repeat(n));
+  assert.equal(d.chars.size, n);
+  assert.equal(d.length, n);
+  assert.equal(d.text().length, n);
+  // The suffix is intact and the deep chain still accepts an edit at its end.
+  d.insert(n, "END");
+  assert.equal(d.text().slice(-3), "END");
+  assert.equal(Doc.fromJSON(JSON.parse(JSON.stringify(d.toJSON()))).text().length, n + 3);
+});
+
+test("rejects out-of-range edits and treats empty edits as no-ops", () => {
+  const d = new Doc("a");
+  d.insert(0, "abc");
+  // Index bounds checked before any mutation.
+  assert.throws(() => d.insert(-1, "x"), RangeError);
+  assert.throws(() => d.insert(4, "x"), RangeError); // beyond length
+  assert.throws(() => d.insert(1.5, "x"), RangeError);
+  assert.throws(() => d.insert(NaN, "x"), RangeError);
+  assert.throws(() => d.insert(0, 42 as unknown as string), TypeError);
+  assert.throws(() => d.delete(-1, 1), RangeError);
+  assert.throws(() => d.delete(0, 4), RangeError); // count exceeds remaining
+  assert.throws(() => d.delete(3, 1), RangeError); // index at length with count
+  assert.throws(() => d.delete(0, 1.5), RangeError);
+  // Empty insert is a valid no-op, but still has to pass the index check.
+  assert.equal(d.insert(3, "").text(), "abc");
+  assert.equal(d.insert(0, "").text(), "abc");
+  assert.throws(() => d.insert(4, ""), RangeError);
+  // Zero-length delete changes nothing.
+  assert.equal(d.delete(1, 0).text(), "abc");
+  // Appending exactly at length is allowed.
+  assert.equal(d.insert(3, "d").text(), "abcd");
+});
+
 test("toJSON/fromJSON roundtrip preserves text, tombstones and seq space", () => {
   const d = new Doc("a");
   d.insert(0, "abcd");

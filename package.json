@@ -1,21 +1,42 @@
 {
   "name": "quire",
   "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "RGA sequence CRDT for collaborative text, convergence proven by a seeded fuzzer",
+  "description": "A dependency-free RGA sequence CRDT for collaborative text, with convergence fuzzed rather than demoed",
   "license": "MIT",
+  "type": "module",
   "engines": {
     "node": ">=24"
   },
-  "scripts": {
-    "test": "node --test test/*.test.ts"
-  },
+  "keywords": [
+    "crdt",
+    "rga",
+    "sequence-crdt",
+    "collaborative-editing",
+    "convergence",
+    "lamport-clock",
+    "distributed",
+    "typescript",
+    "zero-dependencies"
+  ],
+  "homepage": "https://github.com/M-2000-0/quire#readme",
   "repository": {
     "type": "git",
     "url": "https://github.com/M-2000-0/quire.git"
   },
+  "bugs": {
+    "url": "https://github.com/M-2000-0/quire/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/rga.ts",
+      "default": "./src/rga.ts"
+    }
+  },
+  "types": "./src/rga.ts",
   "files": [
     "src"
-  ]
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  }
 }

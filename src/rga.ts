@@ -115,16 +115,26 @@ export class Doc {
     for (const list of children.values()) list.sort((a, b) => compareIds(a.id, b.id));
     const out: Char[] = [];
     const seen = new Set<string>();
-    const walk = (parentKey: string): void => {
-      for (const c of children.get(parentKey) ?? []) {
-        const key = idKey(c.id);
+    // Iterative depth-first pre-order. A recursive walk overflows the call stack
+    // once a document's chain depth reaches a few thousand characters (a
+    // sequential append chain is one node deep per character).
+    const stack: Char[] = [];
+    const pushChildren = (parentKey: string): void => {
+      const list = children.get(parentKey);
+      if (list === undefined) return;
+      for (let i = list.length - 1; i >= 0; i--) {
+        const key = idKey(list[i].id);
         if (seen.has(key)) continue; // guards against malformed cyclic input
         seen.add(key);
-        out.push(c);
-        walk(key);
+        stack.push(list[i]);
       }
     };
-    walk(HEAD);
+    pushChildren(HEAD);
+    while (stack.length > 0) {
+      const c = stack.pop() as Char;
+      out.push(c);
+      pushChildren(idKey(c.id));
+    }
     return out;
   }
 
